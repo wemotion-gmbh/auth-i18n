@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.7 — 2026-11-29
+
+- Eleven UI keys that kratos-flow carried as fallback texts (`src/react/fallback-texts.ts`) until the catalog has them, now in `ui.de.json` and `ui.de-sie.json`, word for word:
+  - The gate of a guarded settings row before its code: `settings.step-up.open.hint`, `settings.step-up.open.send`, `settings.step-up.code-sent-open`, `settings.step-up.open.second-factor`, `settings.step-up.open.second-factor.title`, `settings.step-up.open.confirm`, `settings.step-up.open.confirm.title`, and `settings.step-up.key-unavailable` (Kratos asks for a security key this browser cannot use).
+  - `code-link.step-up-done.open`, the confirmation on the page of the mail's link when the row is still closed.
+  - `login.domain-start.hint` and `login.domain-start.leaving`, both with `{provider}`: the hint above the provider's button in the login's step two and the loading look of a start.
+  - `.send`, `.second-factor.title`, `.confirm.title` and `login.domain-start.leaving` read the same in Du and Sie; the others differ in the form of address.
+- `test/renderer-ui-keys.json` lists the 11 keys. kratos-flow keeps them out of its `REQUIRED_UI_KEYS` while it carries the fallbacks.
+- Tests: the wording in Du and Sie, the form of address, the renderer key list, and `{provider}` exactly in the two domain-start texts.
+
 ## 0.9.6 — 2026-11-24
 
 - Message id 4100016 in `de.json`, `de-sie.json`, `en.json`: fusion's account step refuses a first or last name on its name blocklist at that field (fusion-api-v3#951). Du „Bitte gib deinen echten Namen ein.“ (the sentence fusion's other forms answer with), Sie „Bitte geben Sie Ihren echten Namen ein.“, en „Please enter your real name.“ Without it the Hub and the app showed the generic text.

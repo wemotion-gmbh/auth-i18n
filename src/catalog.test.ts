@@ -1463,6 +1463,74 @@ describe("purpose codes: confirmation, link way, support hints, address change (
     }
   });
 
+  it("has the step-up gate and domain-start texts of kratos-flow's fallbacks (0.9.7) in Du and Sie", () => {
+    const SPEC: Record<string, { du: string; sie: string }> = {
+      "settings.step-up.open.hint": {
+        du: "Zur Sicherheit bestätigst du zuerst mit einem Code aus deiner E-Mail, dass du es bist. Danach kannst du hier etwas ändern.",
+        sie: "Zur Sicherheit bestätigen Sie zuerst mit einem Code aus Ihrer E-Mail, dass Sie es sind. Danach können Sie hier etwas ändern.",
+      },
+      "settings.step-up.open.send": {
+        du: "Code senden",
+        sie: "Code senden",
+      },
+      "settings.step-up.code-sent-open": {
+        du: "Wir haben dir einen Code an deine E-Mail-Adresse geschickt. Gib ihn ein, dann öffnet sich dieser Bereich.",
+        sie: "Wir haben Ihnen einen Code an Ihre E-Mail-Adresse geschickt. Geben Sie ihn ein, dann öffnet sich dieser Bereich.",
+      },
+      "settings.step-up.open.second-factor": {
+        du: "Bestätige bitte noch mit deinem zweiten Faktor, dass du es bist. Danach kannst du hier etwas ändern.",
+        sie: "Bestätigen Sie bitte noch mit Ihrem zweiten Faktor, dass Sie es sind. Danach können Sie hier etwas ändern.",
+      },
+      "settings.step-up.open.second-factor.title": {
+        du: "Mit zweitem Faktor bestätigen",
+        sie: "Mit zweitem Faktor bestätigen",
+      },
+      "code-link.step-up-done.open": {
+        du: "Bestätigt. Öffne die Einstellungen, dann kannst du dort etwas ändern.",
+        sie: "Bestätigt. Öffnen Sie die Einstellungen, dann können Sie dort etwas ändern.",
+      },
+      "settings.step-up.open.confirm": {
+        du: "Bestätige bitte noch, dass du es bist. Danach kannst du hier etwas ändern.",
+        sie: "Bestätigen Sie bitte noch, dass Sie es sind. Danach können Sie hier etwas ändern.",
+      },
+      "settings.step-up.open.confirm.title": {
+        du: "Zur Sicherheit bestätigen",
+        sie: "Zur Sicherheit bestätigen",
+      },
+      "settings.step-up.key-unavailable": {
+        du: "Dein Sicherheitsschlüssel lässt sich in diesem Browser nicht verwenden. Öffne diese Seite bitte in einem anderen Browser.",
+        sie: "Ihr Sicherheitsschlüssel lässt sich in diesem Browser nicht verwenden. Öffnen Sie diese Seite bitte in einem anderen Browser.",
+      },
+      "login.domain-start.hint": {
+        du: "Mit deiner Adresse meldest du dich am einfachsten mit {provider} an.",
+        sie: "Mit Ihrer Adresse melden Sie sich am einfachsten mit {provider} an.",
+      },
+      "login.domain-start.leaving": {
+        du: "Weiter zur Anmeldung bei {provider}…",
+        sie: "Weiter zur Anmeldung bei {provider}…",
+      },
+    };
+    const SAME_IN_BOTH = ["settings.step-up.open.send", "settings.step-up.open.second-factor.title", "settings.step-up.open.confirm.title", "login.domain-start.leaving"];
+    const PROVIDER = ["login.domain-start.hint", "login.domain-start.leaving"];
+    assert.equal(Object.keys(SPEC).length, 11);
+    for (const [key, text] of Object.entries(SPEC)) {
+      assert.equal(uiDe[key], text.du, `ui.de:${key}`);
+      assert.equal(uiDeSie[key], text.sie, `ui.de-sie:${key}`);
+      assert.ok(rendererKeys.includes(key), `kratos-flow reads ${key}`);
+      if (SAME_IN_BOTH.includes(key)) {
+        assert.equal(uiDe[key], uiDeSie[key], `${key} addresses no one`);
+      } else {
+        assert.notEqual(uiDe[key], uiDeSie[key], `${key} addresses the reader, so Du and Sie differ`);
+        assert.ok(!DU_PRONOUN.test(uiDeSie[key]!) && !DU_IMPERATIVE.test(uiDeSie[key]!), `Sie text of ${key} in Du form`);
+        assert.ok(!SIE_FORM.test(uiDe[key]!), `Du text of ${key} in Sie form`);
+      }
+      // {provider} exactly in the two domain-start texts.
+      for (const catalog of [uiDe, uiDeSie]) {
+        assert.deepEqual(placeholders(catalog[key]!), PROVIDER.includes(key) ? ["provider"] : [], `${key} placeholders`);
+      }
+    }
+  });
+
   it("has the registration grace text (0.8.1) in Du and Sie, a host text outside the renderer keys", () => {
     const key = "settings.consent.account.registering";
     assert.equal(uiDe[key], "Deine Anmeldung wird gerade eingerichtet. Einen Moment bitte.");
