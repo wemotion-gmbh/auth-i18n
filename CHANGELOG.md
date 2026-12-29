@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.8 — 2026-12-29
+
+- `recovery.subtitle`, the subtitle of the recovery page's first step (kratos-flow's `email` step under `recovery.title`), names the password and says what the page does: an e-mail address, a code by mail, then a new password. Du: „Passwort vergessen? Gib deine E-Mail-Adresse ein. Wir schicken dir einen Code, mit dem du ein neues Passwort festlegst.“ (before: „Gib die Kennung deines Kontos ein, um einen einmaligen Zugangscode zu erhalten“). Sie: „Passwort vergessen? Geben Sie Ihre E-Mail-Adresse ein. Wir schicken Ihnen einen Code, mit dem Sie ein neues Passwort festlegen.“ (before: „Geben Sie Ihre E-Mail-Adresse ein, dann senden wir Ihnen einen Code zum Zurücksetzen.“). It opens with the words of the link that leads there (`forms.label.forgot-password`).
+- `recovery.title` is unchanged in both forms (Du „Konto wiederherstellen“, Sie „Passwort zurücksetzen“). No new key, no placeholder.
+- Tests pin both texts, the word „Passwort“ and the absence of a placeholder.
+
 ## 0.9.7 — 2026-11-29
 
 - Eleven UI keys that kratos-flow carried as fallback texts (`src/react/fallback-texts.ts`) until the catalog has them, now in `ui.de.json` and `ui.de-sie.json`, word for word:

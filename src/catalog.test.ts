@@ -1885,6 +1885,29 @@ describe("provider errors and the code step-up (0.9.4, kratos-flow#74, #75, #76)
   });
 });
 
+describe("recovery start names the password (0.9.8)", () => {
+  const KEY = "recovery.subtitle";
+
+  it("says in Du and Sie: an e-mail address, a code by mail, then a new password", () => {
+    assert.equal(
+      uiDe[KEY],
+      "Passwort vergessen? Gib deine E-Mail-Adresse ein. Wir schicken dir einen Code, mit dem du ein neues Passwort festlegst.",
+    );
+    assert.equal(
+      uiDeSie[KEY],
+      "Passwort vergessen? Geben Sie Ihre E-Mail-Adresse ein. Wir schicken Ihnen einen Code, mit dem Sie ein neues Passwort festlegen.",
+    );
+  });
+
+  it("opens with the words of the link that leads to the page and takes no placeholder", () => {
+    for (const catalog of [uiDe, uiDeSie]) {
+      assert.ok(catalog[KEY]!.startsWith(`${catalog["forms.label.forgot-password"]} `));
+      assert.match(catalog[KEY]!, /neues Passwort/);
+      assert.deepEqual(placeholders(catalog[KEY]!), []);
+    }
+  });
+});
+
 function kratosIdsEn(): Record<string, string> {
   return readJson<Record<string, string>>("../locales/en.json");
 }

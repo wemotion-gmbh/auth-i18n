@@ -248,7 +248,7 @@
   "recovery.step.done.title": "Geschafft",
   "recovery.step.password.subtitle": "Leg jetzt dein neues Passwort fest.",
   "recovery.step.password.title": "Neues Passwort",
-  "recovery.subtitle": "Gib die Kennung deines Kontos ein, um einen einmaligen Zugangscode zu erhalten",
+  "recovery.subtitle": "Passwort vergessen? Gib deine E-Mail-Adresse ein. Wir schicken dir einen Code, mit dem du ein neues Passwort festlegst.",
   "recovery.title": "Konto wiederherstellen",
   "registration.button.request-code": "Code per E-Mail",
   "registration.button.submit": "Konto erstellen",
